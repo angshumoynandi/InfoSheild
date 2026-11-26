@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfoShield | Explainable Disinformation & Credibility Studio</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+    </div>
+
+    <div class="layout-wrapper">
+        <!-- ================= AUTO-COLLAPSIBLE MEDIUM-SLATE SIDEBAR ================= -->
+        <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <div class="brand-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <div class="brand-text-group">
+                        <span class="brand-name">InfoShield</span>
+                        <span class="brand-tag">Credibility Engine</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vertical Navigation Menu -->
+            <nav class="sidebar-nav">
+                <button class="nav-item-btn active" data-tab="scanner-tab" title="Credibility Scanner">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="m21 21-4.3-4.3"/>
+                            <path d="M11 8v6"/>
+                            <path d="M8 11h6"/>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Credibility Scanner</span>
+                </button>
+                <button class="nav-item-btn" data-tab="redteam-tab" title="Red-Teaming Arena (6 Categories)">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"/>
+                            <circle cx="12" cy="12" r="5"/>
+                            <circle cx="12" cy="12" r="1.5"/>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Red-Teaming Arena</span>
+                </button>
+                <button class="nav-item-btn" data-tab="stats-tab" title="Model & Feedback Dataset Transparency">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 3v18h18"/>
+                            <path d="M18 17V9"/>
+                            <path d="M13 17V5"/>
+                            <path d="M8 17v-3"/>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Dataset &amp; Transparency</span>
+                </button>
+                <button class="nav-item-btn" data-tab="extension-tab" title="Chrome Extension Integration">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Chrome Extension</span>
+                </button>
+            </nav>
+
+            <!-- Sidebar Footer: Stats & Theme Switcher -->
+            <div class="sidebar-footer">
+                <div id="sidebar-stats-badge" class="sidebar-stats" title="Active Model on Localhost">
+                    <span class="pulse-dot"></span>
+                    <span class="sidebar-stats-text">Model Active (81.3%)</span>
+                </div>
+                <button id="theme-toggle-btn" class="theme-toggle-btn" title="Toggle Daylight / Dusk Slate Mode">
+                    <span id="theme-icon" class="theme-icon-wrap" aria-hidden="true">🌙</span>
+                    <span id="theme-text" class="nav-label">Dusk Mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ================= MAIN CONTENT AREA ================= -->
+        <main id="main-content" class="main-content">
+
+            <!-- Persistent Top Header -->
+            <header class="page-top-header">
+                <div class="page-brand-badge">
+                    <div class="page-brand-logo" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <div class="page-brand-text">
+                        <div class="page-brand-row">
+                            <h1 class="page-brand-title">InfoShield</h1>
+                            <span class="page-brand-pill">Localhost Supervised ML</span>
+                        </div>
+                        <p class="page-brand-subtitle">Explainable Disinformation Detection &amp; Continual Learning with User Feedback Memory</p>
+                    </div>
+                </div>
+
+                <div class="header-live-strip" aria-label="System quick metrics">
+                    <div class="header-chip">
+                        <span class="header-chip-dot"></span>
+                        <span>XAI Linear + TF-IDF</span>
+                    </div>
+                    <div class="header-chip subtle" id="header-memory-chip">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                            <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+                        </svg>
+                        <span>Feedback Memory Ready</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ================= TAB 1: CREDIBILITY SCANNER ================= -->
+            <section id="scanner-tab" class="tab-content active">
+                <div class="scanner-viewport-wrapper" id="scanner-viewport-wrapper">
+                    <div id="scanner-stage" class="scanner-stage">
+
+                        <!-- Left / Centralized Input Section -->
+                        <div id="input-section" class="input-section">
+                            <div class="card scanner-card" id="scanner-card">
+                                <!-- Animated Scanning Sweep Overlay (active during API call) -->
+                                <div class="scan-overlay" id="scan-overlay" aria-hidden="true">
+                                    <div class="scan-beam"></div>
+                                    <div class="scan-status-pill">
+                                        <span class="scan-spinner"></span>
+                                        <span id="scan-status-text">Extracting lexical signals...</span>
+                                    </div>
+                                </div>
+
+                                <div class="card-header">
+                                    <div class="header-title-group">
+                                        <h2 class="card-title">
+                                            <span class="title-icon-badge" aria-hidden="true">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                                    <polyline points="14 2 14 8 20 8"/>
+                                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                                </svg>
+                                            </span>
+                                            News Article Verification
+                                        </h2>
+                                        <p class="card-desc">Evaluate claim credibility using a headline, article body, or both together.</p>
+                                    </div>
+                                    <span class="badge-input-mode" id="input-mode-badge">Dual-Input Scanner</span>
+                                </div>
+
+                                <!-- Sample Statements Quick Chips -->
+                                <div class="sample-presets-box">
+                                    <div class="sample-chips-label">Quick Test Presets</div>
+                                    <div class="sample-chips">
+                                        <button class="chip-btn" data-preset="conspiracy">
+                                            <span class="preset-dot fake-dot"></span> Health Conspiracy
+                                        </button>
+                                        <button class="chip-btn" data-preset="official">
+                                            <span class="preset-dot reliable-dot"></span> Official Jobs Report
+                                        </button>
+                                        <button class="chip-btn" data-preset="weather">
+                                            <span class="preset-dot fake-dot"></span> 5G Weather Claim
+                                        </button>
+                                        <button class="chip-btn" data-preset="space">
+                                            <span class="preset-dot reliable-dot"></span> NASA Webb Telescope
+                                        </button>
+                                        <button class="chip-btn" data-preset="politics">
+                                            <span class="preset-dot fake-dot"></span> Political Tax Claim
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Input 1: Headline / Title -->
+                                <div class="form-group">
+                                    <div class="label-row">
+                                        <label for="headline-input" class="input-label">
+                                            <span>Article Headline / Claim Title</span>
+                                        </label>
+                                        <span class="label-optional">Optional if body provided</span>
+                                    </div>
+                                    <input
+                                        type="text"
+                                        id="headline-input"
+                                        class="headline-input"
+                                        placeholder="e.g., Scientists Discover Revolutionary Herbal Cancer Cure Concealed by Authorities..."
+                                    >
+                                </div>
+
+                                <!-- Input 2: Article Body / Full Statement -->
+                                <div class="form-group">
+                                    <div class="label-row">
+                                        <label for="article-input" class="input-label">
+                                            <span>Article Body / Statement Excerpt</span>
+                                            <span class="label-optional">Optional if headline provided</span>
+                                        </label>
+                                        <span id="char-counter" class="char-counter">0 chars</span>
+                                    </div>
+                                    <textarea
+                                        id="article-input"
+                                        class="article-input"
+                                        placeholder="Paste full article text, transcript, or social post here... Press Ctrl+Enter to analyze."
+                                    ></textarea>
+                                </div>
+
+                                <!-- Bottom Action Row -->
+                                <div class="action-buttons-row">
+                                    <button id="clear-btn" class="btn-secondary" title="Clear inputs and close analysis drawer">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <polyline points="3 6 5 6 21 6"/>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                        </svg>
+                                        <span>Clear</span>
+                                    </button>
+                                    <button id="analyze-btn" class="btn-primary">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle cx="11" cy="11" r="8"/>
+                                            <path d="m21 21-4.3-4.3"/>
+                                        </svg>
+                                        <span>Analyze Authenticity &amp; Explain</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Sliding Pop-Out Analysis Window (Synchronized Split) -->
+                        <div id="analysis-drawer" class="analysis-drawer">
+                            <div class="card analysis-card">
+                                <div class="drawer-header">
+                                    <h3 class="drawer-title">
+                                        <span class="title-icon-badge accent" aria-hidden="true">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                                <path d="m9 12 2 2 4-4"/>
+                                            </svg>
+                                        </span>
+                                        Credibility &amp; Verification Report
+                                    </h3>
+                                    <button id="close-drawer-btn" class="close-drawer-btn" title="Close and return input to center" aria-label="Close report">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="18" y1="6" x2="6" y2="18"/>
+                                            <line x1="6" y1="6" x2="18" y2="18"/>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <!-- 1. Interactive Gauge & Verdict Hero Banner -->
+                                <div id="verdict-banner" class="verdict-banner stagger-item">
+                                    <div class="verdict-hero">
+                                        <div id="verdict-emoji" class="verdict-emoji" title="Click for verdict reaction" role="button" tabindex="0">👍</div>
+                                        <div class="verdict-details">
+                                            <div id="verdict-label" class="verdict-label">Reliable / Credible</div>
+                                            <div id="verdict-confidence-badge" class="verdict-confidence-badge">92.4% Confidence</div>
+                                            <div id="verdict-scope-badge" class="verdict-scope-badge">Evaluated: Headline + Article</div>
+                                        </div>
+                                        <!-- Animated Radial Confidence Gauge -->
+                                        <div class="confidence-gauge" aria-hidden="true">
+                                            <svg class="gauge-svg" viewBox="0 0 84 84">
+                                                <circle class="gauge-track" cx="42" cy="42" r="34"></circle>
+                                                <circle id="gauge-progress" class="gauge-progress" cx="42" cy="42" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6"></circle>
+                                            </svg>
+                                            <div class="gauge-center-text">
+                                                <span id="gauge-pct-num" class="gauge-pct-num">0%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 2. Dual Probability Meter -->
+                                <div class="meter-card stagger-item">
+                                    <div class="meter-header">
+                                        <span class="meter-lbl-rel">Reliable / Credible: <strong id="prob-rel-val">0%</strong></span>
+                                        <span class="meter-lbl-fake">Fake / Misleading: <strong id="prob-fake-val">0%</strong></span>
+                                    </div>
+                                    <div class="meter-bar-track">
+                                        <div id="meter-fill-reliable" class="meter-bar-fill reliable" style="width: 50%;"></div>
+                                        <div id="meter-fill-fake" class="meter-bar-fill fake" style="width: 50%;"></div>
+                                    </div>
+                                </div>
+
+                                <!-- 3. Plain-English Structured Rationale -->
+                                <div class="explanation-section stagger-item">
+                                    <div class="section-subtitle">Structured Rationale &amp; Context</div>
+                                    <div id="rationale-text" class="rationale-box"></div>
+                                </div>
+
+                                <!-- 4. Interactive Token Attribution & Highlighted Claim -->
+                                <div class="token-visualizer stagger-item">
+                                    <div class="token-vis-header">
+                                        <div class="section-subtitle" style="margin-bottom: 0;">Explainability Signals</div>
+                                        <div class="xai-view-toggle" role="tablist" aria-label="Explanation view mode">
+                                            <button type="button" class="xai-toggle-btn active" data-xai-view="pills">Token Drivers</button>
+                                            <button type="button" class="xai-toggle-btn" data-xai-view="inline">Highlighted Text</button>
+                                        </div>
+                                    </div>
+                                    <div id="token-cloud" class="token-cloud"></div>
+                                    <div id="inline-highlight-box" class="inline-highlight-box" style="display: none;"></div>
+                                    <div id="token-inspector-bar" class="token-inspector-bar">
+                                        <span>Hover or click any token signal to inspect its linear model weight and TF-IDF score.</span>
+                                    </div>
+                                </div>
+
+                                <!-- 5. Interactive Human-in-the-Loop Feedback Card -->
+                                <div id="feedback-card" class="feedback-card stagger-item">
+                                    <div class="feedback-header">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                        </svg>
+                                        <span>Teach InfoShield: Is this prediction accurate?</span>
+                                    </div>
+                                    <div class="feedback-actions">
+                                        <button id="fb-agree-btn" class="feedback-btn selected">👍 Model is Correct</button>
+                                        <button id="fb-disagree-real-btn" class="feedback-btn">✓ Actually Reliable</button>
+                                        <button id="fb-disagree-fake-btn" class="feedback-btn">✕ Actually Fake</button>
+                                    </div>
+                                    <div style="margin-bottom: 10px;">
+                                        <input
+                                            type="text"
+                                            id="fb-notes"
+                                            placeholder="Optional: Proof link, source, or correction note..."
+                                            class="feedback-notes-input"
+                                        >
+                                    </div>
+                                    <button id="fb-submit-btn" class="btn-primary btn-feedback-submit">
+                                        Teach Model &amp; Save to user_feedback Dataset
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 2: RED-TEAMING ARENA (6 CATEGORIES, 2x3 GRID) ================= -->
+            <section id="redteam-tab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">
+                                <span class="title-icon-badge" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <circle cx="12" cy="12" r="5"/>
+                                        <circle cx="12" cy="12" r="1.5"/>
+                                    </svg>
+                                </span>
+                                Red-Teaming &amp; Benchmark Arena (2×3 Grid)
+                            </h2>
+                            <p class="card-desc">
+                                Explore 6 adversarial and verified domains (18 curated cases per category). Select any statement to inspect it live in the scanner.
+                            </p>
+                        </div>
+                        <div id="redteam-breadcrumb" style="display: none;">
+                            <button id="back-to-categories-btn" class="btn-secondary btn-compact">
+                                ← Back to 6 Categories
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2x3 Category Grid -->
+                    <div id="redteam-category-grid" class="redteam-category-grid">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+
+                    <!-- Category Detail View (18 examples per category) -->
+                    <div id="redteam-detail-view" style="display: none; margin-top: 16px;">
+                        <div class="category-detail-header">
+                            <div>
+                                <h3 id="current-category-title" class="detail-cat-title"></h3>
+                                <p id="current-category-desc" class="detail-cat-desc"></p>
+                            </div>
+                            <div class="detail-controls">
+                                <input type="search" id="redteam-search-input" class="inline-search-input" placeholder="Search cases...">
+                                <div class="category-filter-chips">
+                                    <button class="filter-pill active" data-filter="all">All (18)</button>
+                                    <button class="filter-pill" data-filter="Fake">Fake Only (9)</button>
+                                    <button class="filter-pill" data-filter="Reliable">Reliable Only (9)</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="redteam-examples-container" class="redteam-examples-container">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 3: DATASET & MODEL TRANSPARENCY ================= -->
+            <section id="stats-tab" class="tab-content">
+                <!-- Metrics Grid -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-lbl">Held-Out Test Accuracy</div>
+                        <div id="metric-accuracy" class="metric-val">81.3%</div>
+                        <div class="metric-sub">Evaluated on LIAR test set</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-lbl">Base Training Corpus</div>
+                        <div id="metric-samples" class="metric-val">31,421</div>
+                        <div class="metric-sub">LIAR + PolitiFact statements</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-lbl">user_feedback Dataset Entries</div>
+                        <div id="metric-feedback" class="metric-val">0</div>
+                        <div class="metric-sub">Stored in datasets/user_feedback.json</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-lbl">Vocabulary Feature Space</div>
+                        <div id="metric-vocab" class="metric-val">30,000</div>
+                        <div class="metric-sub">TF-IDF unigrams &amp; bigrams</div>
+                    </div>
+                </div>
+
+                <!-- User Feedback Dataset Table (Stored on Localhost) -->
+                <div class="card" style="margin-bottom: 24px;">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">
+                                <span class="title-icon-badge" aria-hidden="true">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                </span>
+                                User Feedback Dataset (<code>datasets/user_feedback.json</code>)
+                            </h3>
+                            <p class="card-desc">Every query is recorded on localhost. Community majority corrections are recalled automatically on future identical queries.</p>
+                        </div>
+                        <div class="table-header-tools">
+                            <input type="search" id="feedback-search-input" class="inline-search-input" placeholder="Filter feedback memory...">
+                            <span class="badge-input-mode">Localhost Memory</span>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>News Excerpt</th>
+                                    <th>Model Pred</th>
+                                    <th>Community Votes</th>
+                                    <th>Effective Verdict</th>
+                                    <th>Verdict Source</th>
+                                    <th>Last Updated</th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-feedback-table-body">
+                                <tr><td colspan="7" class="table-empty">Loading user_feedback.json dataset...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Recent Query History -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">
+                                <span class="title-icon-badge" aria-hidden="true">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12 6 12 12 16 14"/>
+                                    </svg>
+                                </span>
+                                Recent Query History
+                            </h3>
+                            <p class="card-desc">Audit trail of recent credibility scans, confidence scores, and feedback status.</p>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Text Excerpt</th>
+                                    <th>Headline</th>
+                                    <th>Verdict</th>
+                                    <th>Confidence</th>
+                                    <th>Status / Memory</th>
+                                    <th>Timestamp</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body">
+                                <tr><td colspan="6" class="table-empty">Loading history...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 4: CHROME EXTENSION ================= -->
+            <section id="extension-tab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">
+                                <span class="title-icon-badge" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                                        <line x1="8" y1="21" x2="16" y2="21"/>
+                                        <line x1="12" y1="17" x2="12" y2="21"/>
+                                    </svg>
+                                </span>
+                                Chrome Extension (Manifest V3) Integration
+                            </h2>
+                            <p class="card-desc">
+                                Highlight any sentence or paragraph on any website to verify claims directly against your localhost InfoShield model.
+                            </p>
+                        </div>
+                        <span class="badge-input-mode">Manifest V3 Bridge</span>
+                    </div>
+
+                    <div class="extension-grid">
+                        <div class="extension-guide-box">
+                            <h3 class="box-title">1. Install in Google Chrome</h3>
+                            <ol class="guide-steps">
+                                <li>Open Chrome and navigate to <code>chrome://extensions</code></li>
+                                <li>Enable <strong>Developer mode</strong> in the top-right corner.</li>
+                                <li>Click <strong>Load unpacked</strong>.</li>
+                                <li>Select the <code>chrome_extension</code> directory inside this project.</li>
+                                <li>Pin InfoShield to your toolbar and highlight text on any site.</li>
+                            </ol>
+                        </div>
+
+                        <div class="extension-guide-box">
+                            <h3 class="box-title">2. Extension Capabilities</h3>
+                            <ul class="guide-steps">
+                                <li><strong>In-Page Selection:</strong> Highlight text anywhere on the web to trigger instant verification.</li>
+                                <li><strong>Context Menu:</strong> Right-click selected text and choose <em>"Verify with InfoShield"</em>.</li>
+                                <li><strong>FastAPI Bridge:</strong> Sends requests directly to <code>http://localhost:8000/api/predict</code>.</li>
+                                <li><strong>Community Memory:</strong> Thumbs up/down votes sync into <code>datasets/user_feedback.json</code>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Live Preview of Extension Behavior -->
+                    <div class="ext-preview-card">
+                        <div class="ext-preview-toolbar">
+                            <div class="ext-dots"><span></span><span></span><span></span></div>
+                            <div class="ext-url-bar">https://daily-dispatch.example/breaking-news</div>
+                        </div>
+                        <div class="ext-preview-body">
+                            <div class="ext-preview-hint">Interactive Demo — Click either highlighted passage below to preview the Chrome overlay:</div>
+                            <p class="ext-sample-paragraph">
+                                <span class="ext-selectable active" data-ext-demo="fake">
+                                    "Whistleblower doctors expose how big pharmaceutical corporations secretly concealed a 100 percent natural herbal cure for cancer."
+                                </span>
+                                <span class="ext-selectable" data-ext-demo="reliable">
+                                    "Total nonfarm payroll employment increased by 216,000 in December, and the unemployment rate remained steady at 3.7 percent."
+                                </span>
+                            </p>
+                            <div id="ext-floating-popup" class="ext-floating-popup fake">
+                                <div class="ext-pop-head">
+                                    <span class="ext-pop-brand">🛡️ InfoShield Live Check</span>
+                                    <span id="ext-pop-badge" class="ext-pop-badge">Fake · 88.0%</span>
+                                </div>
+                                <p id="ext-pop-msg" class="ext-pop-msg">Sensationalist conspiracy framing detected ("concealed", "natural", "whistleblower").</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
