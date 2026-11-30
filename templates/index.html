@@ -426,7 +426,7 @@
                     </div>
                 </div>
 
-                <!-- User Feedback Dataset Table (Stored on Localhost) -->
+                <!-- History Database Table -->
                 <div class="card" style="margin-bottom: 24px;">
                     <div class="card-header">
                         <div>
@@ -436,13 +436,13 @@
                                         <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
                                     </svg>
                                 </span>
-                                User Feedback Dataset (<code>datasets/user_feedback.json</code>)
+                                History Database
                             </h3>
                             <p class="card-desc">Every query is recorded on localhost. Community majority corrections are recalled automatically on future identical queries.</p>
                         </div>
                         <div class="table-header-tools">
-                            <input type="search" id="feedback-search-input" class="inline-search-input" placeholder="Filter feedback memory...">
-                            <span class="badge-input-mode">Localhost Memory</span>
+                            <input type="search" id="feedback-search-input" class="inline-search-input" placeholder="search history">
+                            <span class="badge-input-mode">memory</span>
                         </div>
                     </div>
                     <div class="table-scroll">
@@ -459,7 +459,7 @@
                                 </tr>
                             </thead>
                             <tbody id="user-feedback-table-body">
-                                <tr><td colspan="7" class="table-empty">Loading user_feedback.json dataset...</td></tr>
+                                <tr><td colspan="7" class="table-empty">Loading history...</td></tr>
                             </tbody>
                         </table>
                     </div>

@@ -894,7 +894,7 @@ function setupCategoryBackAndFilter() {
     }
 }
 
-/* ----------------- 9. Stats & Localhost Datasets Rendering ----------------- */
+/* ----------------- 9. Stats & History Database Rendering ----------------- */
 function animateMetricValue(el, target, isPercent = false) {
     if (!el) return;
     const duration = 650;
@@ -948,19 +948,13 @@ async function loadStats(animate = false) {
 }
 
 async function loadHistoryAndFeedbacks() {
-    const userFeedbackContainer = document.getElementById('user-feedback-table-body');
     const historyContainer = document.getElementById('history-table-body');
 
     try {
-        const [ufRes, histRes] = await Promise.all([
-            fetch('/api/dataset/user_feedback'),
+        const [histRes] = await Promise.all([
+            loadFeedbackDataset(),
             fetch('/api/history?limit=15')
         ]);
-
-        if (ufRes.ok && userFeedbackContainer) {
-            cachedFeedbackDataset = await ufRes.json();
-            renderFeedbackTable(cachedFeedbackDataset);
-        }
 
         if (histRes.ok && historyContainer) {
             const history = await histRes.json();
@@ -983,11 +977,30 @@ async function loadHistoryAndFeedbacks() {
     }
 }
 
+async function loadFeedbackDataset() {
+    const userFeedbackContainer = document.getElementById('user-feedback-table-body');
+    if (!userFeedbackContainer) return;
+
+    try {
+        const response = await fetch('/api/dataset/user_feedback');
+        if (!response.ok) {
+            throw new Error(`Feedback dataset request failed: ${response.status}`);
+        }
+
+        cachedFeedbackDataset = await response.json();
+        renderFilteredFeedbackDataset();
+    } catch (e) {
+        console.error('Failed to load feedback dataset:', e);
+    }
+}
+
+setInterval(loadFeedbackDataset, 3000);
+
 function renderFeedbackTable(dataset) {
     const userFeedbackContainer = document.getElementById('user-feedback-table-body');
     if (!userFeedbackContainer) return;
 
-    userFeedbackContainer.innerHTML = dataset.length ? '' : '<tr><td colspan="7" class="table-empty">No matching entries in datasets/user_feedback.json.</td></tr>';
+    userFeedbackContainer.innerHTML = dataset.length ? '' : '<tr><td colspan="7" class="table-empty">No matching entries in history.</td></tr>';
 
     dataset.slice(-15).reverse().forEach(entry => {
         const tr = document.createElement('tr');
@@ -1026,19 +1039,22 @@ function renderFeedbackTable(dataset) {
 function setupFeedbackSearch() {
     const searchInput = document.getElementById('feedback-search-input');
     if (!searchInput) return;
-    searchInput.addEventListener('input', () => {
-        const q = searchInput.value.trim().toLowerCase();
-        if (!q) {
-            renderFeedbackTable(cachedFeedbackDataset);
-            return;
-        }
-        const filtered = cachedFeedbackDataset.filter(entry =>
-            (entry.headline || '').toLowerCase().includes(q) ||
-            (entry.text || '').toLowerCase().includes(q) ||
-            (entry.effective_verdict || '').toLowerCase().includes(q)
-        );
-        renderFeedbackTable(filtered);
-    });
+    searchInput.addEventListener('input', renderFilteredFeedbackDataset);
+}
+
+function renderFilteredFeedbackDataset() {
+    const query = document.getElementById('feedback-search-input')?.value.trim().toLowerCase() || '';
+    if (!query) {
+        renderFeedbackTable(cachedFeedbackDataset);
+        return;
+    }
+
+    const filtered = cachedFeedbackDataset.filter(entry =>
+        (entry.headline || '').toLowerCase().includes(query) ||
+        (entry.text || '').toLowerCase().includes(query) ||
+        (entry.effective_verdict || '').toLowerCase().includes(query)
+    );
+    renderFeedbackTable(filtered);
 }
 
 /* ----------------- 10. Interactive Chrome Extension Demo Preview ----------------- */
