@@ -10,7 +10,7 @@
   ],
   "host_permissions": [
     "https://infosheild.onrender.com/*"
-  ],,
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "InfoShield Scanner"
