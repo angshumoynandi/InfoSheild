@@ -25,7 +25,7 @@ let allRedTeamCategories = [];
 let activeCategory = null;
 let cachedFeedbackDataset = [];
 let scanMessageTimer = null;
-let feedbackSubmittedForCurrentPrediction = false;
+let feedbackSubmittedForCurrentPrediction = localStorage.getItem('infoshield_feedback_locked') === 'true';
 let feedbackSubmissionPending = false;
 
 /* ----------------- 1. Theme Management (Daylight / Dusk Slate) ----------------- */
@@ -88,6 +88,11 @@ function initDualInputs() {
     const charCounter = document.getElementById('char-counter');
     const modeBadge = document.getElementById('input-mode-badge');
     const clearBtn = document.getElementById('clear-btn');
+    if (feedbackSubmittedForCurrentPrediction) {
+        headlineInput.disabled = true;
+        articleInput.disabled = true;
+        document.getElementById('analyze-btn').disabled = true;
+    }
 
     function updateCountersAndMode() {
         const hText = headlineInput.value.trim();
@@ -135,6 +140,7 @@ function initDualInputs() {
 
         currentPredictionState = null;
         feedbackSubmittedForCurrentPrediction = false;
+        localStorage.removeItem('infoshield_feedback_locked');
         headlineInput.value = '';
         articleInput.value = '';
         headlineInput.disabled = false;
@@ -717,6 +723,7 @@ function setupFeedbackHandler() {
             }
 
             feedbackSubmittedForCurrentPrediction = true;
+            localStorage.setItem('infoshield_feedback_locked', 'true');
             const result = await response.json();
             const fv = result.fake_votes || 0;
             const rv = result.reliable_votes || 0;

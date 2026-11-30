@@ -1,5 +1,10 @@
 const API_BASE = "https://infosheild.onrender.com";
-let popupFeedbackLocked = false;
+let popupFeedbackLocked = localStorage.getItem("infoshield_popup_feedback_locked") === "true";
+
+if (popupFeedbackLocked) {
+  document.getElementById("popup-input").disabled = true;
+  document.getElementById("popup-scan-btn").disabled = true;
+}
 
 document.getElementById("popup-clear-btn").addEventListener("click", () => {
   const input = document.getElementById("popup-input");
@@ -7,6 +12,7 @@ document.getElementById("popup-clear-btn").addEventListener("click", () => {
   const resBox = document.getElementById("res-box");
 
   popupFeedbackLocked = false;
+  localStorage.removeItem("infoshield_popup_feedback_locked");
   input.value = "";
   input.disabled = false;
   scanBtn.disabled = false;
@@ -147,6 +153,7 @@ function renderPopupResult(resBox, data) {
       if (!resp.ok) throw new Error(await resp.text());
       feedbackSubmitted = true;
       popupFeedbackLocked = true;
+      localStorage.setItem("infoshield_popup_feedback_locked", "true");
       document.getElementById("popup-input").disabled = true;
       document.getElementById("popup-scan-btn").disabled = true;
       const result = await resp.json();
