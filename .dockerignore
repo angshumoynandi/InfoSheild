@@ -1,0 +1,42 @@
+# Python runtime junk
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Virtual environment — never copy into the image
+.venv/
+venv/
+env/
+
+# Git metadata
+.git/
+.gitignore
+
+# Large training datasets (not needed at runtime — model is pre-trained)
+datasets/train.tsv
+datasets/valid.tsv
+datasets/test.tsv
+datasets/politifact_factcheck_data.json
+
+# Screenshots / docs (not needed at runtime)
+screenshots/
+*.pptx
+*.ppt
+*.pdf
+*.md
+
+# Local dev scripts
+create_presentation.py
+take_screenshots.py
+run.bat
+run.sh
+
+# Chrome extension (served separately, not by the FastAPI app)
+chrome_extension/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

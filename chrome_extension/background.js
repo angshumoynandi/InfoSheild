@@ -1,6 +1,6 @@
 // Background service worker for InfoShield Chrome Extension (Manifest V3)
 
-const API_BASE = "http://localhost:8000";
+const API_BASE = "https://YOUR-APP.onrender.com";
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({

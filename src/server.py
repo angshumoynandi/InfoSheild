@@ -2,9 +2,16 @@
 FastAPI Server & REST API for InfoShield.
 Serves web application, REST endpoints for inference, explainability, feedback,
 red-teaming categories, and user_feedback dataset management on localhost.
+
+Cloud sync (Hugging Face Hub) is activated automatically when HF_TOKEN and
+HF_DATASET_REPO environment variables are set (e.g. on HF Spaces).
+When those variables are absent the app behaves exactly as before — no
+external calls are made — so local development is unaffected.
 """
 
 import json
+import logging
+from contextlib import asynccontextmanager
 from pathlib import Path
 import sys
 from typing import Optional, List, Dict, Any
@@ -26,16 +33,65 @@ from src.database import (
     load_user_feedback_dataset,
     USER_FEEDBACK_DATASET_FILE
 )
+from src.cloud_sync import (
+    sync_from_hub,
+    flush_to_hub,
+    start_background_sync,
+    stop_background_sync,
+    is_configured as hf_is_configured,
+)
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 DATASETS_DIR = BASE_DIR / "datasets"
 STATIC_DIR = BASE_DIR / "static"
 TEMPLATES_DIR = BASE_DIR / "templates"
 REDTEAM_FILE = DATASETS_DIR / "redteam_categories.json"
 
+
+# ---------------------------------------------------------------------------
+# Lifespan — startup pull from HF Hub, shutdown push back to HF Hub
+# ---------------------------------------------------------------------------
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """
+    Startup: pull latest state from HF Dataset repo (if configured), then
+             warm up the ML engine so the first request is fast.
+    Shutdown: flush any pending state changes back to HF Dataset repo.
+    """
+    # --- STARTUP ---
+    if hf_is_configured():
+        logger.info("🔄 Pulling latest state from Hugging Face …")
+        sync_from_hub()
+        start_background_sync()
+        logger.info("✅ HF sync ready.")
+    else:
+        logger.info("ℹ️  HF credentials not set — running in local mode.")
+
+    # Warm up the engine (loads model into memory once)
+    try:
+        get_engine()
+        logger.info("✅ InfoShield engine ready.")
+    except Exception as exc:
+        logger.error("❌ Engine warm-up failed: %s", exc)
+
+    yield  # ← app is running here
+
+    # --- SHUTDOWN ---
+    if hf_is_configured():
+        logger.info("🔄 Flushing final state to Hugging Face …")
+        stop_background_sync()
+        flush_to_hub()
+        logger.info("✅ Final state pushed to HF.")
+
+
 app = FastAPI(
     title="InfoShield API",
     description="Explainable Fake News & Disinformation Detection with Continual Learning",
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan,
 )
 
 # Enable CORS for Chrome Extension and multi-origin requests
@@ -183,6 +239,26 @@ def get_feedback_logs(limit: int = 15):
     return get_recent_feedbacks(limit=limit)
 
 
+@app.get("/health")
+def health_check():
+    """
+    Lightweight liveness probe used by UptimeRobot / cron-job.org to keep
+    the HF Space warm (ping every 20 min).  Also useful for load-balancer
+    health checks.
+    """
+    engine = get_engine()
+    stats = engine.get_stats()
+    return {
+        "status": "ok",
+        "model": "infoshield_active.joblib",
+        "train_samples": stats.get("train_samples", 0),
+        "accuracy": stats.get("accuracy", 0),
+        "hf_sync": hf_is_configured(),
+    }
+
+
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("src.server:app", host="0.0.0.0", port=8000, reload=True)
+    import os
+    port = int(os.getenv("PORT", "8000"))
+    uvicorn.run("src.server:app", host="0.0.0.0", port=port, reload=True)

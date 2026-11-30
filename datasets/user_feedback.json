@@ -448,5 +448,103 @@
     "verdict_source": "ml_model",
     "feedback_status": "assumed_accurate",
     "individual_feedbacks": []
+  },
+  {
+    "normalized_key": "amended delimitation bill likely to be tabled in special parliament sitting from november 30",
+    "headline": "",
+    "article": "Amended Delimitation Bill likely to be tabled in special Parliament sitting from November 30",
+    "text": "Amended Delimitation Bill likely to be tabled in special Parliament sitting from November 30",
+    "first_seen": "2026-11-27T02:31:27.649822",
+    "last_updated": "2026-11-27T02:39:15.863566",
+    "model_prediction": 1,
+    "model_confidence": 0.8464,
+    "predicted_verdict": "Fake / Misleading",
+    "total_queries": 2,
+    "fake_votes": 0,
+    "reliable_votes": 0,
+    "majority_label": 1,
+    "majority_verdict": "Fake / Misleading",
+    "effective_label": 1,
+    "effective_verdict": "Fake / Misleading",
+    "verdict_source": "ml_model",
+    "feedback_status": "assumed_accurate",
+    "individual_feedbacks": []
+  },
+  {
+    "normalized_key": "food and agriculture organization reports world cereal production forecast to reach 28 billion tonnes the fao cereal supply and demand brief projected bumper wheat harvests in north america and steady coarse grain yields in brazil and argentina",
+    "headline": "Food and Agriculture Organization Reports World Cereal Production Forecast to Reach 2.8 Billion Tonnes",
+    "article": "The FAO Cereal Supply and Demand Brief projected bumper wheat harvests in North America and steady coarse grain yields in Brazil and Argentina.",
+    "text": "Food and Agriculture Organization Reports World Cereal Production Forecast to Reach 2.8 Billion Tonnes. The FAO Cereal Supply and Demand Brief projected bumper wheat harvests in North America and steady coarse grain yields in Brazil and Argentina.",
+    "first_seen": "2026-11-27T10:33:43.153751",
+    "last_updated": "2026-11-27T10:34:09.585520",
+    "model_prediction": 1,
+    "model_confidence": 0.5541,
+    "predicted_verdict": "Fake / Misleading",
+    "total_queries": 2,
+    "fake_votes": 0,
+    "reliable_votes": 0,
+    "majority_label": 1,
+    "majority_verdict": "Fake / Misleading",
+    "effective_label": 1,
+    "effective_verdict": "Fake / Misleading",
+    "verdict_source": "ml_model",
+    "feedback_status": "assumed_accurate",
+    "individual_feedbacks": []
+  },
+  {
+    "normalized_key": "ibm stops sponsoring work visas for most consulting roles in the us employees posting on blind an anonymous workplace forum say they have been asked to choose between an ibm job outside the us and leaving the company by december 31",
+    "headline": "IBM stops sponsoring work visas for most consulting roles in the US",
+    "article": "Employees posting on Blind, an anonymous workplace forum, say they have been asked to choose between an IBM job outside the US and leaving the company by December 31.",
+    "text": "IBM stops sponsoring work visas for most consulting roles in the US. Employees posting on Blind, an anonymous workplace forum, say they have been asked to choose between an IBM job outside the US and leaving the company by December 31.",
+    "first_seen": "2026-11-27T10:36:35.574883",
+    "last_updated": "2026-11-27T10:36:45.552791",
+    "model_prediction": 0,
+    "model_confidence": 0.5636,
+    "predicted_verdict": "Reliable / Credible",
+    "total_queries": 1,
+    "fake_votes": 0,
+    "reliable_votes": 1,
+    "majority_label": 0,
+    "majority_verdict": "Reliable / Credible",
+    "effective_label": 0,
+    "effective_verdict": "Reliable / Credible",
+    "verdict_source": "majority_user_vote",
+    "feedback_status": "community_consensus",
+    "individual_feedbacks": [
+      {
+        "user_action": "disagree",
+        "user_label": 0,
+        "source_note": "",
+        "timestamp": "2026-11-27T10:36:45.552768"
+      }
+    ]
+  },
+  {
+    "normalized_key": "thiruparankundram lamp lighting live updates from supreme court httpswwwlivelawintopstoriesthiruparankundramlamplightingliveupdatesfromsupremecourt560215",
+    "headline": "Thiruparankundram Lamp Lighting : Live Updates From Supreme Court  https://www.livelaw.in/top-stories/thiruparankundram-lamp-lighting-live-updates-from-supreme-court-560215",
+    "article": "",
+    "text": "Thiruparankundram Lamp Lighting : Live Updates From Supreme Court  https://www.livelaw.in/top-stories/thiruparankundram-lamp-lighting-live-updates-from-supreme-court-560215",
+    "first_seen": "2026-11-27T14:03:40.891118",
+    "last_updated": "2026-11-27T14:04:30.438407",
+    "model_prediction": 1,
+    "model_confidence": 0.7101,
+    "predicted_verdict": "Fake / Misleading",
+    "total_queries": 1,
+    "fake_votes": 0,
+    "reliable_votes": 1,
+    "majority_label": 0,
+    "majority_verdict": "Reliable / Credible",
+    "effective_label": 0,
+    "effective_verdict": "Reliable / Credible",
+    "verdict_source": "majority_user_vote",
+    "feedback_status": "community_consensus",
+    "individual_feedbacks": [
+      {
+        "user_action": "disagree",
+        "user_label": 0,
+        "source_note": "",
+        "timestamp": "2026-11-27T14:04:30.438378"
+      }
+    ]
   }
 ]

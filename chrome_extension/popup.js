@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:8000";
+const API_BASE = "https://YOUR-APP.onrender.com";
 
 document.getElementById("popup-scan-btn").addEventListener("click", async () => {
   const text = document.getElementById("popup-input").value.trim();
