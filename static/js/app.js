@@ -25,6 +25,8 @@ let allRedTeamCategories = [];
 let activeCategory = null;
 let cachedFeedbackDataset = [];
 let scanMessageTimer = null;
+let feedbackSubmittedForCurrentPrediction = false;
+let feedbackSubmissionPending = false;
 
 /* ----------------- 1. Theme Management (Daylight / Dusk Slate) ----------------- */
 function initTheme() {
@@ -129,8 +131,15 @@ function initDualInputs() {
     });
 
     clearBtn.addEventListener('click', () => {
+        if (feedbackSubmissionPending) return;
+
+        currentPredictionState = null;
+        feedbackSubmittedForCurrentPrediction = false;
         headlineInput.value = '';
         articleInput.value = '';
+        headlineInput.disabled = false;
+        articleInput.disabled = false;
+        document.getElementById('analyze-btn').disabled = false;
         clearPresetHighlights();
         updateCountersAndMode();
         closeSlidingDrawer();
@@ -624,6 +633,10 @@ function resetFeedbackDrawer(data) {
     const notesInput = document.getElementById('fb-notes');
     const fbCard = document.getElementById('feedback-card');
 
+    feedbackSubmittedForCurrentPrediction = false;
+    feedbackSubmissionPending = false;
+    setFeedbackControlsDisabled(false);
+    document.getElementById('clear-btn').disabled = false;
     notesInput.value = '';
     if (fbCard) fbCard.classList.remove('saved-pulse');
     [agreeBtn, disRealBtn, disFakeBtn].forEach(b => b.classList.remove('selected'));
@@ -631,6 +644,14 @@ function resetFeedbackDrawer(data) {
     agreeBtn.classList.add('selected');
     selectedUserAction = 'agree';
     selectedUserLabel = data.prediction;
+}
+
+function setFeedbackControlsDisabled(disabled) {
+    ['fb-agree-btn', 'fb-disagree-real-btn', 'fb-disagree-fake-btn', 'fb-notes', 'fb-submit-btn']
+        .forEach(id => {
+            const control = document.getElementById(id);
+            if (control) control.disabled = disabled;
+        });
 }
 
 function setupFeedbackHandler() {
@@ -642,14 +663,17 @@ function setupFeedbackHandler() {
     const fbCard = document.getElementById('feedback-card');
 
     agreeBtn.addEventListener('click', () => {
+        if (feedbackSubmissionPending || feedbackSubmittedForCurrentPrediction) return;
         selectFeedbackOption(agreeBtn, 'agree', currentPredictionState.prediction);
     });
 
     disRealBtn.addEventListener('click', () => {
+        if (feedbackSubmissionPending || feedbackSubmittedForCurrentPrediction) return;
         selectFeedbackOption(disRealBtn, 'disagree', 0);
     });
 
     disFakeBtn.addEventListener('click', () => {
+        if (feedbackSubmissionPending || feedbackSubmittedForCurrentPrediction) return;
         selectFeedbackOption(disFakeBtn, 'disagree', 1);
     });
 
@@ -661,8 +685,14 @@ function setupFeedbackHandler() {
     }
 
     submitBtn.addEventListener('click', async () => {
-        if (!currentPredictionState) return;
+        if (!currentPredictionState || feedbackSubmissionPending || feedbackSubmittedForCurrentPrediction) return;
 
+        feedbackSubmissionPending = true;
+        setFeedbackControlsDisabled(true);
+        document.getElementById('headline-input').disabled = true;
+        document.getElementById('article-input').disabled = true;
+        document.getElementById('analyze-btn').disabled = true;
+        document.getElementById('clear-btn').disabled = true;
         submitBtn.disabled = true;
         submitBtn.textContent = 'Updating Localhost Dataset & Memory...';
 
@@ -686,6 +716,7 @@ function setupFeedbackHandler() {
                 throw new Error(await response.text());
             }
 
+            feedbackSubmittedForCurrentPrediction = true;
             const result = await response.json();
             const fv = result.fake_votes || 0;
             const rv = result.reliable_votes || 0;
@@ -726,8 +757,16 @@ function setupFeedbackHandler() {
             console.error(err);
             showToast(`Feedback failed: ${err.message}`, 'danger');
         } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Teach Model & Save to user_feedback Dataset';
+            feedbackSubmissionPending = false;
+            const feedbackLocked = feedbackSubmittedForCurrentPrediction;
+            setFeedbackControlsDisabled(feedbackLocked);
+            document.getElementById('headline-input').disabled = feedbackLocked;
+            document.getElementById('article-input').disabled = feedbackLocked;
+            document.getElementById('analyze-btn').disabled = feedbackLocked;
+            document.getElementById('clear-btn').disabled = false;
+            submitBtn.textContent = feedbackLocked
+                ? 'Feedback submitted. Clear to analyze another claim.'
+                : 'Teach Model & Save to user_feedback Dataset';
         }
     });
 }

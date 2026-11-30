@@ -1536,6 +1536,12 @@ html.dark-theme .verdict-banner.reliable {
   text-align: center;
 }
 
+.feedback-btn:disabled,
+.feedback-notes-input:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 .feedback-btn:hover {
   border-color: var(--primary);
   background: var(--primary-light);

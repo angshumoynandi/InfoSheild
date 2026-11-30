@@ -1,6 +1,10 @@
 // Content script for InfoShield: right-hand pop-out draggable & resizable panel with emojis and feedback polling
 
+let feedbackSubmittedForCurrentCard = false;
+
 chrome.runtime.onMessage.addListener((message) => {
+  if (feedbackSubmittedForCurrentCard) return;
+
   if (message.action === "SHOW_INFOSHIELD_LOADING") {
     displayLoadingCard(message.text);
   } else if (message.action === "SHOW_INFOSHIELD_VERDICT") {
@@ -65,6 +69,7 @@ function createShellCard() {
 
 function closeCardSmoothly(card) {
   if (!card || card.classList.contains("infoshield-closing")) return;
+  feedbackSubmittedForCurrentCard = false;
   card.classList.add("infoshield-closing");
   setTimeout(() => card.remove(), 230);
 }
@@ -304,6 +309,8 @@ function displayVerdictCard(data) {
   const noteInput = body.querySelector("#infoshield-fb-note");
   const submitBtn = body.querySelector("#infoshield-submit-poll");
   const pollCard = body.querySelector("#infoshield-poll-card");
+  const feedbackOptions = [agreeBtn, realBtn, fakeBtn, noteInput];
+  let feedbackSubmissionPending = false;
 
   function selectBtn(btn, action, label) {
     [agreeBtn, realBtn, fakeBtn].forEach((b) => b.classList.remove("selected"));
@@ -317,6 +324,10 @@ function displayVerdictCard(data) {
   fakeBtn.addEventListener("click", () => selectBtn(fakeBtn, "disagree", 1));
 
   submitBtn.addEventListener("click", () => {
+    if (feedbackSubmissionPending || feedbackSubmittedForCurrentCard) return;
+
+    feedbackSubmissionPending = true;
+    feedbackOptions.forEach((control) => { control.disabled = true; });
     submitBtn.disabled = true;
     submitBtn.textContent = "⏳ Saving Vote & Retraining...";
 
@@ -332,14 +343,17 @@ function displayVerdictCard(data) {
         }
       },
       (res) => {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "🧠 Vote & Retrain Model";
+        feedbackSubmissionPending = false;
 
         if (!res || !res.ok) {
+          feedbackOptions.forEach((control) => { control.disabled = false; });
+          submitBtn.disabled = false;
+          submitBtn.textContent = "🧠 Vote & Retrain Model";
           showInlineToast(toastEl, `❌ ${res?.error || "Failed to reach InfoShield backend."}`, true);
           return;
         }
 
+        feedbackSubmittedForCurrentCard = true;
         const result = res.data;
         const newFv = result.fake_votes || 0;
         const newRv = result.reliable_votes || 0;
@@ -361,6 +375,7 @@ function displayVerdictCard(data) {
         pollCard.classList.remove("saved");
         void pollCard.offsetWidth;
         pollCard.classList.add("saved");
+        submitBtn.textContent = "Feedback submitted — close to check another claim";
 
         const mvText = result.majority_verdict || result.remembered_verdict;
         showInlineToast(

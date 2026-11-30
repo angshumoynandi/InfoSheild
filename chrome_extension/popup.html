@@ -57,6 +57,12 @@
     textarea:focus {
       border-color: #0f766e;
     }
+    textarea:disabled { background: #f1f0eb; cursor: not-allowed; }
+    .scan-actions {
+      display: grid;
+      grid-template-columns: 1fr 72px;
+      gap: 8px;
+    }
     .scan-btn {
       width: 100%;
       padding: 9px 12px;
@@ -71,6 +77,19 @@
     }
     .scan-btn:hover { opacity: 0.94; }
     .scan-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .clear-btn {
+      padding: 9px 10px;
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #dedad0;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .clear-btn:hover { background: #f1f0eb; }
+    .clear-btn:disabled { opacity: 0.65; cursor: not-allowed; }
     #res-box {
       margin-top: 12px;
       display: none;
@@ -165,6 +184,7 @@
       border-color: #0f766e;
       color: #ffffff;
     }
+    .poll-opt:disabled, .poll-note:disabled { opacity: 0.65; cursor: not-allowed; }
     .poll-note {
       width: 100%;
       padding: 6px 8px;
@@ -184,6 +204,7 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .poll-submit:disabled { opacity: 0.65; cursor: not-allowed; }
     .poll-status {
       margin-top: 6px;
       font-size: 11px;
@@ -199,7 +220,10 @@
   </div>
   <div class="popup-body">
     <textarea id="popup-input" placeholder="Paste news headline or statement to verify..."></textarea>
-    <button id="popup-scan-btn" class="scan-btn">🔍 Analyze &amp; Explain</button>
+    <div class="scan-actions">
+      <button id="popup-scan-btn" class="scan-btn">🔍 Analyze &amp; Explain</button>
+      <button id="popup-clear-btn" class="clear-btn" type="button">Clear</button>
+    </div>
     <div id="res-box"></div>
   </div>
   <script src="popup.js"></script>

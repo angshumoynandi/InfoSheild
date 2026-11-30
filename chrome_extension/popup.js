@@ -1,13 +1,31 @@
 const API_BASE = "https://infosheild.onrender.com";
+let popupFeedbackLocked = false;
+
+document.getElementById("popup-clear-btn").addEventListener("click", () => {
+  const input = document.getElementById("popup-input");
+  const scanBtn = document.getElementById("popup-scan-btn");
+  const resBox = document.getElementById("res-box");
+
+  popupFeedbackLocked = false;
+  input.value = "";
+  input.disabled = false;
+  scanBtn.disabled = false;
+  scanBtn.textContent = "🔍 Analyze & Explain";
+  resBox.innerHTML = "";
+  resBox.style.display = "none";
+  input.focus();
+});
 
 document.getElementById("popup-scan-btn").addEventListener("click", async () => {
   const text = document.getElementById("popup-input").value.trim();
   const resBox = document.getElementById("res-box");
   const scanBtn = document.getElementById("popup-scan-btn");
+  const clearBtn = document.getElementById("popup-clear-btn");
 
-  if (!text) return;
+  if (!text || popupFeedbackLocked) return;
 
   scanBtn.disabled = true;
+  clearBtn.disabled = true;
   scanBtn.textContent = "⏳ Analyzing...";
   resBox.style.display = "block";
   resBox.innerHTML = `<div class="rationale-box">🔍 Scanning statement against InfoShield model &amp; community memory...</div>`;
@@ -26,8 +44,9 @@ document.getElementById("popup-scan-btn").addEventListener("click", async () => 
   } catch (err) {
     resBox.innerHTML = `<div class="verdict-card fake">❌ Error: Ensure InfoShield server is running on http://localhost:8000</div>`;
   } finally {
-    scanBtn.disabled = false;
+    scanBtn.disabled = popupFeedbackLocked;
     scanBtn.textContent = "🔍 Analyze & Explain";
+    clearBtn.disabled = false;
   }
 });
 
@@ -84,12 +103,16 @@ function renderPopupResult(resBox, data) {
 
   let selectedAction = "agree";
   let selectedLabel = data.prediction;
+  let feedbackSubmitted = false;
 
   const agreeBtn = resBox.querySelector("#p-agree");
   const realBtn = resBox.querySelector("#p-real");
   const fakeBtn = resBox.querySelector("#p-is-fake");
   const submitBtn = resBox.querySelector("#p-submit");
   const statusEl = resBox.querySelector("#p-status");
+  const noteInput = resBox.querySelector("#p-note");
+  const feedbackOptions = [agreeBtn, realBtn, fakeBtn, noteInput];
+  const clearBtn = document.getElementById("popup-clear-btn");
 
   function setChoice(btn, action, label) {
     [agreeBtn, realBtn, fakeBtn].forEach((b) => b.classList.remove("selected"));
@@ -103,7 +126,11 @@ function renderPopupResult(resBox, data) {
   fakeBtn.addEventListener("click", () => setChoice(fakeBtn, "disagree", 1));
 
   submitBtn.addEventListener("click", async () => {
+    if (feedbackSubmitted || submitBtn.disabled) return;
+
     submitBtn.disabled = true;
+    clearBtn.disabled = true;
+    feedbackOptions.forEach((control) => { control.disabled = true; });
     submitBtn.textContent = "⏳ Saving Vote & Retraining...";
     try {
       const resp = await fetch(`${API_BASE}/api/feedback`, {
@@ -118,6 +145,10 @@ function renderPopupResult(resBox, data) {
         })
       });
       if (!resp.ok) throw new Error(await resp.text());
+      feedbackSubmitted = true;
+      popupFeedbackLocked = true;
+      document.getElementById("popup-input").disabled = true;
+      document.getElementById("popup-scan-btn").disabled = true;
       const result = await resp.json();
 
       const newRel = ((result.probabilities?.reliable ?? 0) * 100).toFixed(1);
@@ -133,8 +164,14 @@ function renderPopupResult(resBox, data) {
       statusEl.style.color = "#c83e3b";
       statusEl.textContent = `❌ Failed to save feedback: ${err.message}`;
     } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "🧠 Vote & Retrain Model";
+      clearBtn.disabled = false;
+      if (!feedbackSubmitted) {
+        feedbackOptions.forEach((control) => { control.disabled = false; });
+        submitBtn.disabled = false;
+        submitBtn.textContent = "🧠 Vote & Retrain Model";
+      } else {
+        submitBtn.textContent = "Feedback submitted. Clear to analyze again.";
+      }
     }
   });
 }
