@@ -55,7 +55,7 @@ InfoShield is a full-stack explainable AI web application that detects disinform
 
 ### 📁 Dataset & Transparency Tab
 - Live model statistics: accuracy, F1, training samples, vocabulary size
-- Full view of `datasets/user_feedback.json` with vote counts, verdict source, and timestamps
+- Full view of `datasets/user_feedback.json` with vote counts, verdict source, and timestamps.
 - Recent query history from SQLite database
 - Community vote totals across all stored entries
 
